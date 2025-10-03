@@ -22,35 +22,13 @@ public class Canvas
 
     private static Canvas canvasSingleton;
 
-
-    //este fue el metodo agregado a esta clase, permite que se dibuje texto
-    //en el canvas, fueron usados para el numero y simbolo de la carta.
-
-    // public void drawString(String text, int x, int y, String color, int fontSize) {
-    //     // primero se crea la fuente
-    //     Font font = new Font("SansSerif", Font.PLAIN, fontSize);
-    //     //y aplicarsela al objeto graphic que es lo que vamos a dibujar en el canvas
-    //     graphic.setFont(font);
-
-    //     //usamos el metodo drawstring para mandar las coordenadas en el canvas
-    //     graphic.drawString(text, x, y);
-
-    //     // y al final se vuelve a dibujar el canvas para que aparezcan los simbolos
-    //     canvas.repaint();
-    // }
-
     public void drawString(String text, int x, int y, String color, int fontSize) {
-        // Guarda la fuente actual para no afectar otros dibujos
         Font oldFont = graphic.getFont();
-        // Crea una nueva fuente con el tamaño deseado
         Font newFont = oldFont.deriveFont((float)fontSize);
         graphic.setFont(newFont);
-
         setForegroundColor(color);
         graphic.drawString(text, x, y);
         canvas.repaint();
-
-        // Restaura la fuente original
         graphic.setFont(oldFont);
     }
 

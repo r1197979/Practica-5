@@ -15,12 +15,9 @@ public class Square
     private String color;
     private boolean isVisible;
 
-    //se agregaron dos atributos para poder manipular las dimensiones
-    //de la carta
     private int ancho;
     private int alto;
 
-    //y un metodo para poder indicar esas posiciones
     public void setPosicion(int x, int y){
         erase();
         xPosition= x;
@@ -28,7 +25,6 @@ public class Square
         draw();
     }
 
-    //y otro metodo para poder cambiar el tamano de la carta
     public void cambiarTamano(int ancho, int alto){
              this.ancho= ancho;
              this.alto= alto;
